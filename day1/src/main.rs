@@ -1,12 +1,7 @@
 use std::fs::File;
 use std::io::Read;
 
-fn main() -> std::io::Result<()> {
-    let mut file = File::open("./input.txt")?;
-    let mut contents = String::new();
-    file.read_to_string(&mut contents)?;
-    let lines = contents.lines();
-
+fn part1_solution(lines: std::str::Lines<'_>) -> usize {
     let idxs: Vec<usize> = lines.map(|n| n.parse::<usize>().unwrap()).collect();
 
     println!("{:?}", idxs);
@@ -30,7 +25,16 @@ fn main() -> std::io::Result<()> {
         arr[index_of_max] = -1000;
     }
 
-    println!("{}", accumulator);
+    accumulator
+}
+
+fn main() -> std::io::Result<()> {
+    let mut file = File::open("./input.txt")?;
+    let mut contents = String::new();
+    file.read_to_string(&mut contents)?;
+    let lines = contents.lines();
+
+    println!("{}", part1_solution(lines));
 
     Ok(())
 }
