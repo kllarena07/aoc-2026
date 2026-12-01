@@ -1,7 +1,8 @@
 use std::fs::File;
 use std::io::Read;
+use std::str::Lines;
 
-fn part1_solution(lines: std::str::Lines<'_>) -> usize {
+fn part1_solution(lines: &mut Lines<'_>) -> usize {
     let idxs: Vec<usize> = lines.map(|n| n.parse::<usize>().unwrap()).collect();
 
     let max: usize = idxs.iter().max().unwrap().to_owned();
@@ -26,7 +27,7 @@ fn part1_solution(lines: std::str::Lines<'_>) -> usize {
     accumulator
 }
 
-fn part2_solution(lines: std::str::Lines<'_>) -> usize {
+fn part2_solution(lines: &mut Lines<'_>) -> usize {
     let idxs: Vec<usize> = lines.map(|n| n.parse::<usize>().unwrap()).collect();
 
     let max: usize = idxs.iter().max().unwrap().to_owned();
@@ -57,10 +58,10 @@ fn main() -> std::io::Result<()> {
     let mut file = File::open("./input.txt")?;
     let mut contents = String::new();
     file.read_to_string(&mut contents)?;
-    let lines = contents.lines();
+    let mut lines = contents.lines();
 
-    println!("{}", part1_solution(lines));
-    println!("{}", part2_solution(lines));
+    println!("{}", part1_solution(&mut lines));
+    println!("{}", part2_solution(&mut lines));
 
     Ok(())
 }
